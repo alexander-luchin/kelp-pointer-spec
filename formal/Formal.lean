@@ -1,4 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
+
+set_option linter.unusedSimpArgs false
+set_option linter.unnecessarySimpa false
 
 /-!
 # Формализация аксиоматики KELP (статья 1, anchor: Аудит 7)
@@ -147,7 +154,7 @@ def basisRel (S : KelpSorts) (O : KelpOps S) : Rec S → Rec S → Prop :=
 /-! ## 3. Аксиомы A1–A16 + предусловия -/
 structure KelpAx (S : KelpSorts) (O : KelpOps S)
     [LinearOrder S.Val] [OrderTop S.Val] [OrderBot S.Val] where
-  a1  : ∀ r, O.ByTool r ≠ O.ByModel r
+  a1 : ∀ r, O.ByTool r ≠ O.ByModel r
   a2  : (∀ r, O.ByTool r = true → O.layer r ∈ O.L_tool) ∧
         (∀ r, O.ByModel r = true → O.layer r ∈ O.L_model) ∧
         Disjoint O.L_tool O.L_model
@@ -219,7 +226,7 @@ theorem cap_mono_trans {S : KelpSorts} {O : KelpOps S}
       have h' : ∀ c, b ≠ inC c := fun c hc => h ⟨c, hc⟩
       have hzero := Ax.bs_nonclm b h'
       rw [hzero] at hz
-      simpa using hz
+      simp at hz
     rcases hbclm with ⟨b', rfl⟩
     have IHb := IH (inC b') ⟨cc, rfl, hb⟩ b' rfl z hz
     have hstep : O.capC cc ≤ capRec S O (inC b') := Ax.a12b cc (inC b') hb
@@ -237,7 +244,7 @@ theorem cf_le_trans {S : KelpSorts} {O : KelpOps S}
 /-- Маркер присутствующей адресной единицы входит в маркеры вида (опорное определение marks). -/
 theorem marker_in_view {S : KelpSorts} {O : KelpOps S}
     [LinearOrder S.Val] [OrderTop S.Val] [OrderBot S.Val]
-    (Ax : KelpAx S O) (a : S.Addr) (v : S.View) (m : S.Mark)
+    (_Ax : KelpAx S O) (a : S.Addr) (v : S.View) (m : S.Mark)
     (hc : O.covered a v = true) (hm : m ∈ O.marksA a v) : m ∈ marksV S O v := by
   simp only [marksV, AddrV, Set.mem_iUnion₂]
   exact ⟨a, hc, hm⟩
@@ -342,6 +349,7 @@ abbrev m0O : KelpOps m0S := {
   RegPin := fun _ => Set.univ
   partOf := fun _ _ => False }
 
+set_option linter.flexible false in
 theorem m0_ok : KelpAx m0S m0O := {
   a1 := by
     intro r
@@ -455,3 +463,435 @@ theorem m0_ok : KelpAx m0S m0O := {
 /-- Главный результат формализации: набор аксиом совместен. -/
 theorem kelp_consistent : Nonempty (KelpAx m0S m0O) :=
   ⟨m0_ok⟩
+
+structure KelpAxNoA12a (S : KelpSorts) (O : KelpOps S)
+    [LinearOrder S.Val] [OrderTop S.Val] [OrderBot S.Val] where
+  a1 : ∀ r, O.ByTool r ≠ O.ByModel r
+  a2  : (∀ r, O.ByTool r = true → O.layer r ∈ O.L_tool) ∧
+        (∀ r, O.ByModel r = true → O.layer r ∈ O.L_model) ∧
+        Disjoint O.L_tool O.L_model
+  a3o : ∀ o, ∃! p, O.pin_obs o = p
+  a3v : ∀ v, ∃! p, O.pin_view v = p
+  a4  : ∀ v v', O.verLE v v' → O.recV v ⊆ O.recV v' ∧
+        ∀ r ∈ O.recV v, O.contentV r v' = O.contentV r v
+  a5  : ∀ r r', O.pin_obs (O.obs_r r) ≠ O.pin_obs (O.obs_r r') →
+        O.sameReg r r' = true →
+        ∃ c, O.asserts c (O.quoteSame r r') = true ∧ ∃ x, x ∈ O.basis c
+  a6  : ∀ v, O.costSer (O.serView v) ≤ O.budget v
+  a7  : ∀ v r, r ∈ O.RegPin (O.pin_view v) → ∃ a, O.covered a v = true ∧ r ∈ O.expand a
+  a8  : ∀ T : Set S.Reg, ∃ a, O.expand a = T
+  a9  : ∀ v r, r ∈ O.RegPin (O.pin_view v) → O.status r = Status.partial_ →
+        ∃ r', r' ∈ O.RegPin (O.pin_view v) ∧ O.partOf r' r ∧
+              O.status r' = Status.unreadable ∧ O.covered (O.addr r') v = true
+  a10 : ∀ m a v, m ∈ O.marksA a v →
+        (∃ r r', r ∈ O.expand a ∧ r' ∈ O.expand a ∧ r ≠ r') →
+        O.uniform m a = true ∨ O.enumerated m a v = true ∨
+        ∃ am, O.covered am v = true ∧
+              O.expand am = {r | r ∈ O.expand a ∧ O.mReg m r = true} ∧
+              m ∈ O.marksA am v
+  a11 : ∀ v, (∃ c, c ∈ O.answer v) → marksV S O v ⊆ marksCSet S O (O.answer v)
+  a12b : ∀ c b, b ∈ O.basis c → O.capC c ≤ capRec S O b
+  a12c : ∀ c, O.cfC c ≤ O.capC c
+  a13 : ∀ c, O.st c = ClaimStatus.grounded →
+        (∃ x, x ∈ O.basis c) ∧ (∃ a, a ∈ O.src c) ∧
+        (∀ b ∈ O.basis c, ∃ o, b = inO o) ∧
+        (∀ a ∈ O.src c, O.delivered a (O.viewC c) = true) ∧
+        ¬∃ d, d ∈ DStar S O c ∧ O.blocks d = true
+  a14 : ∀ o k, k ∈ O.Kobs o → O.resultK k o = CheckResult.fail →
+        ∃ d, O.obs_d d = o ∧ O.scopeK k ⊆ O.scopeD d ∧ O.blocks d = true
+  a15 : ∀ x y, O.sem x = O.sem y → O.canon x = O.canon y
+  a16 : ∀ v r, r ∈ O.RegPin (O.pin_view v) → O.status r = Status.read →
+        O.bytesA (O.addr r) v = O.bytesS (O.pin_view v) r
+  /- опорное определение cap(o) как наибольшая нижняя грань -/
+  capO_glb : ∀ o, (O.capO o ≤ ⊤) ∧
+        (∀ h ∈ O.hyp o, O.capO o ≤ O.cfH h) ∧
+        (∀ d, O.obs_d d = o → O.capO o ≤ O.capD d) ∧
+        (∀ x, x ≤ ⊤ → (∀ h ∈ O.hyp o, x ≤ O.cfH h) →
+              (∀ d, O.obs_d d = o → x ≤ O.capD d) → x ≤ O.capO o)
+  capD_eq : ∀ d, O.capD d = O.setsCap (O.sev d)
+  /- транзитивное замыкание basis: характеристика индукцией -/
+  bs_incl : ∀ c, O.basis c ⊆ O.basisStar (inC c)
+  bs_nonclm : ∀ r, (∀ c, r ≠ inC c) → O.basisStar r = ∅
+  bs_ind : ∀ (P : Rec S → Prop) (c : S.Clm),
+        (∀ b, b ∈ O.basis c → P b) →
+        (∀ b, b ∈ O.basis c → ∀ z, z ∈ O.basisStar b → P z) →
+        ∀ x, x ∈ O.basisStar (inC c) → P x
+  wf : WellFounded (basisRel S O)
+
+structure KelpAxNoA12b (S : KelpSorts) (O : KelpOps S)
+    [LinearOrder S.Val] [OrderTop S.Val] [OrderBot S.Val] where
+  a1 : ∀ r, O.ByTool r ≠ O.ByModel r
+  a2  : (∀ r, O.ByTool r = true → O.layer r ∈ O.L_tool) ∧
+        (∀ r, O.ByModel r = true → O.layer r ∈ O.L_model) ∧
+        Disjoint O.L_tool O.L_model
+  a3o : ∀ o, ∃! p, O.pin_obs o = p
+  a3v : ∀ v, ∃! p, O.pin_view v = p
+  a4  : ∀ v v', O.verLE v v' → O.recV v ⊆ O.recV v' ∧
+        ∀ r ∈ O.recV v, O.contentV r v' = O.contentV r v
+  a5  : ∀ r r', O.pin_obs (O.obs_r r) ≠ O.pin_obs (O.obs_r r') →
+        O.sameReg r r' = true →
+        ∃ c, O.asserts c (O.quoteSame r r') = true ∧ ∃ x, x ∈ O.basis c
+  a6  : ∀ v, O.costSer (O.serView v) ≤ O.budget v
+  a7  : ∀ v r, r ∈ O.RegPin (O.pin_view v) → ∃ a, O.covered a v = true ∧ r ∈ O.expand a
+  a8  : ∀ T : Set S.Reg, ∃ a, O.expand a = T
+  a9  : ∀ v r, r ∈ O.RegPin (O.pin_view v) → O.status r = Status.partial_ →
+        ∃ r', r' ∈ O.RegPin (O.pin_view v) ∧ O.partOf r' r ∧
+              O.status r' = Status.unreadable ∧ O.covered (O.addr r') v = true
+  a10 : ∀ m a v, m ∈ O.marksA a v →
+        (∃ r r', r ∈ O.expand a ∧ r' ∈ O.expand a ∧ r ≠ r') →
+        O.uniform m a = true ∨ O.enumerated m a v = true ∨
+        ∃ am, O.covered am v = true ∧
+              O.expand am = {r | r ∈ O.expand a ∧ O.mReg m r = true} ∧
+              m ∈ O.marksA am v
+  a11 : ∀ v, (∃ c, c ∈ O.answer v) → marksV S O v ⊆ marksCSet S O (O.answer v)
+  a12a : ∀ c, O.basis c = ∅ → O.capC c = ⊥
+  a12c : ∀ c, O.cfC c ≤ O.capC c
+  a13 : ∀ c, O.st c = ClaimStatus.grounded →
+        (∃ x, x ∈ O.basis c) ∧ (∃ a, a ∈ O.src c) ∧
+        (∀ b ∈ O.basis c, ∃ o, b = inO o) ∧
+        (∀ a ∈ O.src c, O.delivered a (O.viewC c) = true) ∧
+        ¬∃ d, d ∈ DStar S O c ∧ O.blocks d = true
+  a14 : ∀ o k, k ∈ O.Kobs o → O.resultK k o = CheckResult.fail →
+        ∃ d, O.obs_d d = o ∧ O.scopeK k ⊆ O.scopeD d ∧ O.blocks d = true
+  a15 : ∀ x y, O.sem x = O.sem y → O.canon x = O.canon y
+  a16 : ∀ v r, r ∈ O.RegPin (O.pin_view v) → O.status r = Status.read →
+        O.bytesA (O.addr r) v = O.bytesS (O.pin_view v) r
+  /- опорное определение cap(o) как наибольшая нижняя грань -/
+  capO_glb : ∀ o, (O.capO o ≤ ⊤) ∧
+        (∀ h ∈ O.hyp o, O.capO o ≤ O.cfH h) ∧
+        (∀ d, O.obs_d d = o → O.capO o ≤ O.capD d) ∧
+        (∀ x, x ≤ ⊤ → (∀ h ∈ O.hyp o, x ≤ O.cfH h) →
+              (∀ d, O.obs_d d = o → x ≤ O.capD d) → x ≤ O.capO o)
+  capD_eq : ∀ d, O.capD d = O.setsCap (O.sev d)
+  /- транзитивное замыкание basis: характеристика индукцией -/
+  bs_incl : ∀ c, O.basis c ⊆ O.basisStar (inC c)
+  bs_nonclm : ∀ r, (∀ c, r ≠ inC c) → O.basisStar r = ∅
+  bs_ind : ∀ (P : Rec S → Prop) (c : S.Clm),
+        (∀ b, b ∈ O.basis c → P b) →
+        (∀ b, b ∈ O.basis c → ∀ z, z ∈ O.basisStar b → P z) →
+        ∀ x, x ∈ O.basisStar (inC c) → P x
+  wf : WellFounded (basisRel S O)
+
+
+/-! ## 6. Независимость A12: CE2 — пустое основание не даёт ⊥ -/
+
+abbrev ce2O : KelpOps m0S := { m0O with
+  basis := fun _ => ∅
+  basisStar := fun _ => ∅
+  st := fun _ => ClaimStatus.ungrounded }
+
+set_option linter.flexible false in
+theorem ce2_independent :
+    Nonempty (KelpAxNoA12a m0S ce2O) ∧
+    (∃ c, ce2O.basis c = ∅ ∧ ce2O.capC c ≠ ⊥) := by
+  refine ⟨?_, ?_⟩
+  · refine ⟨?_⟩
+    refine {
+      a1 := by simpa [ce2O] using m0_ok.a1
+      a2 := by simpa [ce2O] using m0_ok.a2
+      a3o := by simpa [ce2O] using m0_ok.a3o
+      a3v := by simpa [ce2O] using m0_ok.a3v
+      a4 := by simpa [ce2O] using m0_ok.a4
+      a5 := by simpa [ce2O] using m0_ok.a5
+      a6 := by simpa [ce2O] using m0_ok.a6
+      a7 := by simpa [ce2O] using m0_ok.a7
+      a8 := by simpa [ce2O] using m0_ok.a8
+      a9 := by simpa [ce2O] using m0_ok.a9
+      a10 := by simpa [ce2O] using m0_ok.a10
+      a11 := by simpa [ce2O] using m0_ok.a11
+      a12b := by
+        intro c b hb
+        exfalso
+        simpa [ce2O] using hb
+      a12c := by simpa [ce2O] using m0_ok.a12c
+      a13 := by
+        intro c hg
+        exfalso
+        simpa [ce2O] using hg
+      a14 := by simpa [ce2O] using m0_ok.a14
+      a15 := by simpa [ce2O] using m0_ok.a15
+      a16 := by simpa [ce2O] using m0_ok.a16
+      capO_glb := by simpa [ce2O] using m0_ok.capO_glb
+      capD_eq := by simpa [ce2O] using m0_ok.capD_eq
+      bs_incl := by
+        intro c b hb
+        exfalso
+        simpa [ce2O] using hb
+      bs_nonclm := by
+        intro r _
+        simp [ce2O]
+      bs_ind := by
+        intro P c _ _ x hx
+        exfalso
+        simpa [ce2O] using hx
+      wf := by
+        refine ⟨fun x => Acc.intro x ?_⟩
+        intro y hy
+        exfalso
+        simpa [ce2O, basisRel] using hy }
+  · refine ⟨(), ?_, ?_⟩
+    · simp [ce2O]
+    · simp [ce2O]
+      decide
+
+
+/-! ## 7. Независимость A12b: CE1 — рост потолка по цепочке утверждений -/
+
+abbrev ce1S : KelpSorts := { m0S with Clm := Bool }
+
+abbrev ce1O : KelpOps ce1S := {
+  ByTool := fun r => match r with
+    | inl _ => true
+    | inr (inl _) => true
+    | inr (inr (inl d)) => nomatch d
+    | inr (inr (inr _)) => false
+  ByModel := fun r => match r with
+    | inl _ => false
+    | inr (inl _) => false
+    | inr (inr (inl d)) => nomatch d
+    | inr (inr (inr _)) => true
+  layer := fun r => match r with
+    | inl _ => MLayer.z
+    | inr (inl _) => MLayer.z
+    | inr (inr (inl d)) => nomatch d
+    | inr (inr (inr _)) => MLayer.aM
+  L_tool := {MLayer.z, MLayer.e}
+  L_model := {MLayer.aM}
+  pin_obs := fun _ => ()
+  pin_view := fun _ => ()
+  obs_r := fun _ => ()
+  obs_d := fun d => nomatch d
+  hyp := fun _ => Set.univ
+  cfH := fun _ => (1000 : Fin 1001)
+  cfC := fun _ => (500 : Fin 1001)
+  capO := fun _ => (1000 : Fin 1001)
+  capD := fun d => nomatch d
+  capC := fun c => if c then (950 : Fin 1001) else (610 : Fin 1001)
+  sev := fun d => nomatch d
+  blocks := fun d => nomatch d
+  setsCap := fun _ => (1000 : Fin 1001)
+  scopeD := fun d => nomatch d
+  scopeK := fun k => nomatch k
+  basis := fun c => if c then ({inC false} : Set (Rec ce1S)) else ({inO ()} : Set (Rec ce1S))
+  basisStar := fun r => match r with
+    | inl _ => ∅
+    | inr (inl _) => ∅
+    | inr (inr (inl d)) => nomatch d
+    | inr (inr (inr c)) =>
+      if c then ({inC false, inO ()} : Set (Rec ce1S)) else ({inO ()} : Set (Rec ce1S))
+  src := fun _ => {MAddr.a0}
+  expand := fun a => match a with | MAddr.a0 => Set.univ | MAddr.aE => ∅
+  addr := fun _ => MAddr.a0
+  covered := fun a _ => match a with | MAddr.a0 => true | MAddr.aE => false
+  delivered := fun a _ => match a with | MAddr.a0 => true | MAddr.aE => false
+  marksC := fun _ => ∅
+  marksA := fun _ _ => ∅
+  mReg := fun m => nomatch m
+  uniform := fun m => nomatch m
+  enumerated := fun m => nomatch m
+  status := fun _ => Status.read
+  st := fun c => if c then ClaimStatus.derived else ClaimStatus.grounded
+  recV := fun _ => Set.univ
+  contentV := fun _ _ => ()
+  verLE := fun _ _ => True
+  budget := fun _ => 1000
+  costSer := fun _ => 1
+  serView := fun _ => ()
+  Kobs := fun _ => ∅
+  resultK := fun k => nomatch k
+  sem := fun _ => ()
+  canon := fun _ => ()
+  bytesA := fun _ _ => ()
+  bytesS := fun _ _ => ()
+  sameReg := fun _ _ => true
+  asserts := fun _ _ => false
+  quoteSame := fun _ _ => ()
+  answer := fun _ => ({false} : Set Bool)
+  viewC := fun _ => ()
+  RegPin := fun _ => Set.univ
+  partOf := fun _ _ => False }
+
+set_option linter.flexible false in
+theorem ce1_independent :
+    Nonempty (KelpAxNoA12b ce1S ce1O) ∧
+    ¬ (∀ c b, b ∈ ce1O.basis c → ce1O.capC c ≤ capRec ce1S ce1O b) := by
+  refine ⟨?_, ?_⟩
+  · refine ⟨?_⟩
+    refine {
+      a1 := by
+        intro r
+        cases r with
+        | inl _ => simp [ce1O]
+        | inr h =>
+          cases h with
+          | inl _ => simp [ce1O]
+          | inr h2 =>
+            cases h2 with
+            | inl d => cases d
+            | inr _ => simp [ce1O]
+      a2 := by
+        refine ⟨?_, ?_, ?_⟩
+        · intro r hr
+          cases r with
+          | inl _ => simp [ce1O]
+          | inr h =>
+            cases h with
+            | inl _ => simp [ce1O]
+            | inr h2 =>
+              cases h2 with
+              | inl d => cases d
+              | inr _ => cases hr
+        · intro r hr
+          cases r with
+          | inl _ => cases hr
+          | inr h =>
+            cases h with
+            | inl _ => cases hr
+            | inr h2 =>
+              cases h2 with
+              | inl d => cases d
+              | inr _ => simp [ce1O]
+        · rw [Set.disjoint_left]
+          intro x hx1 hx2
+          simp [ce1O] at hx1 hx2
+          rcases hx1 with rfl | rfl <;> simp at hx2
+      a3o := fun o => ⟨(), rfl, fun _ h => h.symm⟩
+      a3v := fun v => ⟨(), rfl, fun _ h => h.symm⟩
+      a4 := by intro v v' _; exact ⟨fun _ _ => Set.mem_univ _, fun _ _ => rfl⟩
+      a5 := by intro r r' h; exfalso; exact h rfl
+      a6 := by intro v; simp [ce1O]
+      a7 := by intro v r _; exact ⟨MAddr.a0, rfl, Set.mem_univ _⟩
+      a8 := by
+        intro T
+        by_cases h : (() : Unit) ∈ T
+        · refine ⟨MAddr.a0, ?_⟩; ext x; simp [ce1O, h]
+        · refine ⟨MAddr.aE, ?_⟩; ext x; simp [ce1O, h]
+      a9 := by intro v r _ hs; cases hs
+      a10 := by intro m a v hm; cases hm
+      a11 := by intro v _; simp [marksV, marksCSet, AddrV, ce1O]
+      a12a := by
+        intro c hc
+        cases c with
+        | false =>
+          exfalso
+          have hmem : inO () ∈ ce1O.basis false := by simp [ce1O]
+          rw [hc] at hmem
+          simpa using hmem
+        | true =>
+          exfalso
+          have hmem : inC false ∈ ce1O.basis true := by simp [ce1O]
+          rw [hc] at hmem
+          simpa using hmem
+      a12c := by
+        intro c
+        cases c <;> decide
+      a13 := by
+        intro c hg
+        cases c with
+        | false =>
+          refine ⟨⟨inO (), by simp [ce1O]⟩, ⟨MAddr.a0, by simp [ce1O]⟩, ?_, ?_, ?_⟩
+          · intro b hb; simp [ce1O] at hb; subst hb; exact ⟨(), rfl⟩
+          · intro a ha; simp [ce1O] at ha; subst ha; rfl
+          · rintro ⟨d, -, -⟩; cases d
+        | true => simp [ce1O] at hg
+      a14 := by intro o k hk; cases hk
+      a15 := by intro x y _; rfl
+      a16 := by intro v r _ _; rfl
+      capO_glb := by
+        intro o
+        refine And.intro le_rfl ?_
+        refine And.intro (fun h _ => le_rfl) ?_
+        refine And.intro (fun d _ => by cases d) ?_
+        intro x hx _ _
+        exact hx
+      capD_eq := by intro d; cases d
+      bs_incl := by
+        intro c b hb
+        cases c with
+        | false => simpa [ce1O, inC] using hb
+        | true =>
+          simp [ce1O, inC] at hb ⊢
+          exact Or.inl hb
+      bs_nonclm := by
+        intro r hnot
+        cases r with
+        | inl _ => rfl
+        | inr tail =>
+          cases tail with
+          | inl _ => rfl
+          | inr tail2 =>
+            cases tail2 with
+            | inl d => cases d
+            | inr c => exact absurd rfl (hnot c)
+      bs_ind := by
+        intro P c hb hs x hx
+        cases c with
+        | false =>
+          simp [ce1O, inC] at hx
+          subst hx
+          exact hb (inO ()) (by simp [ce1O])
+        | true =>
+          simp [ce1O, inC] at hx
+          rcases hx with rfl | rfl
+          · exact hb (inC false) (by simp [ce1O])
+          · exact hs (inC false) (by simp [ce1O]) (inO ()) (by simp [ce1O, inC])
+      wf := by
+        have noPred : ∀ x : Rec ce1S, (∀ cc, x ≠ inC cc) → Acc (basisRel ce1S ce1O) x := by
+          intro x hx
+          refine Acc.intro x ?_
+          intro y hy
+          exfalso
+          rcases hy with ⟨cc, hcc, _⟩
+          exact hx cc hcc
+        have accO : Acc (basisRel ce1S ce1O) (inO ()) :=
+          noPred _ (by intro cc h; simp [inO, inC] at h)
+        have accF : Acc (basisRel ce1S ce1O) (inC false) := by
+          refine Acc.intro _ ?_
+          intro y hy
+          rcases hy with ⟨cc, hcc, hyb⟩
+          have hcc' : cc = false := by
+            simp only [inC] at hcc
+            injection hcc with h1
+            injection h1 with h2
+            injection h2 with h3
+            exact h3.symm
+          subst cc
+          simp [ce1O] at hyb
+          rw [hyb]
+          exact accO
+        have accT : Acc (basisRel ce1S ce1O) (inC true) := by
+          refine Acc.intro _ ?_
+          intro y hy
+          rcases hy with ⟨cc, hcc, hyb⟩
+          have hcc' : cc = true := by
+            simp only [inC] at hcc
+            injection hcc with h1
+            injection h1 with h2
+            injection h2 with h3
+            exact h3.symm
+          subst cc
+          simp [ce1O] at hyb
+          rw [hyb]
+          exact accF
+        refine ⟨fun x => ?_⟩
+        cases x with
+        | inl val => cases val; exact accO
+        | inr tail =>
+          cases tail with
+          | inl val =>
+            cases val
+            exact noPred _ (by intro cc h; simp [inH, inC] at h; cases h)
+          | inr tail2 =>
+            cases tail2 with
+            | inl d => cases d
+            | inr c =>
+              cases c with
+              | false => exact accF
+              | true => exact accT
+    }
+  · intro h
+    have h' := h true (inC false) (by simp [ce1O])
+    have hc : capRec ce1S ce1O (inC false) = (610 : Fin 1001) := rfl
+    rw [hc] at h'
+    exact absurd h' (by decide)
+
