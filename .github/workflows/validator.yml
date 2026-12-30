@@ -9,6 +9,10 @@ permissions:
   contents: read
   pull-requests: read
 
+env:
+  # This repository uses Git's SHA-256 object format.
+  GIT_DEFAULT_HASH: sha256
+
 jobs:
   validate:
     runs-on: ubuntu-latest
