@@ -1,0 +1,47 @@
+name: KELP validator
+
+on:
+  push:
+    branches: [main, feature/validator]
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+env:
+  # This repository uses Git's SHA-256 object format.
+  GIT_DEFAULT_HASH: sha256
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      # refs/pull/N/merge is recomputed asynchronously and may be absent on re-runs.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        working-directory: validator
+        run: python -m unittest discover -s tests -v
+
+      - name: Valid scan fixture
+        working-directory: validator
+        run: python -m kelp_validator examples/valid_scan.json
+
+      - name: Valid telemetry fixture
+        working-directory: validator
+        run: python -m kelp_validator examples/valid_telemetry.json
+
+      - name: Invalid marker fixture
+        working-directory: validator
+        shell: bash
+        run: |
+          set +e
+          python -m kelp_validator examples/invalid_marker.json
+          code=$?
+          test "$code" -eq 1

@@ -1,0 +1,82 @@
+{
+  "kelp_version": "0.1",
+  "profile": "core",
+  "metadata": {
+    "domain": "telemetry",
+    "note": "synthetic fixture for the core profile"
+  },
+  "sources": [
+    { "id": "src:telemetry" }
+  ],
+  "pins": [
+    {
+      "id": "pin:telemetry-1",
+      "source": "src:telemetry",
+      "state": { "window": "[10:00, 10:05]" }
+    }
+  ],
+  "regions": [
+    {
+      "id": "r:telem-1",
+      "pin": "pin:telemetry-1",
+      "obs": "o:ingest",
+      "addr": "a:telem-1",
+      "status": "read",
+      "source_bytes": "NDIuNw==",
+      "markers": []
+    }
+  ],
+  "addresses": [
+    { "id": "a:telem-1", "expand": ["r:telem-1"] }
+  ],
+  "hypotheses": [
+    { "id": "h:ingest", "cf": 900, "producer": "tool", "layer": "0" }
+  ],
+  "observations": [
+    {
+      "id": "o:ingest",
+      "pin": "pin:telemetry-1",
+      "producer": "tool",
+      "layer": "0",
+      "hypotheses": ["h:ingest"],
+      "checks": [
+        { "check": "k:range", "result": "pass" }
+      ]
+    }
+  ],
+  "defects": [],
+  "claims": [
+    {
+      "id": "c:report",
+      "producer": "model",
+      "layer": "A",
+      "basis": ["o:ingest"],
+      "src": ["a:telem-1"],
+      "cf": 800,
+      "status": "grounded",
+      "marks": [],
+      "view": "v:report"
+    }
+  ],
+  "views": [
+    {
+      "id": "v:report",
+      "pin": "pin:telemetry-1",
+      "budget": 200,
+      "cost": 50,
+      "addresses": [
+        {
+          "address": "a:telem-1",
+          "delivered": true,
+          "marks": [],
+          "enumerated": [],
+          "bytes": "NDIuNw=="
+        }
+      ],
+      "answer": ["c:report"]
+    }
+  ],
+  "checks": [
+    { "id": "k:range", "scope": ["a:telem-1"] }
+  ]
+}
