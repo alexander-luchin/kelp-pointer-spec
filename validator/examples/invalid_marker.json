@@ -1,0 +1,125 @@
+{
+  "kelp_version": "0.1",
+  "profile": "core",
+  "metadata": {
+    "domain": "scan",
+    "note": "aggregate marker without uniform/enumerated/marker-aggregate evidence"
+  },
+  "sources": [
+    { "id": "src:scan" }
+  ],
+  "pins": [
+    {
+      "id": "pin:scan-1",
+      "source": "src:scan",
+      "state": { "sha256": "0000000000000000000000000000000000000000000000000000000000000000" }
+    }
+  ],
+  "regions": [
+    {
+      "id": "r:page5",
+      "pin": "pin:scan-1",
+      "obs": "o:ocr",
+      "addr": "a:page5",
+      "status": "partial",
+      "source_bytes": "UGFnZSA1IGNvbnRyYWN0",
+      "markers": ["partial"]
+    },
+    {
+      "id": "r:page5-hole",
+      "pin": "pin:scan-1",
+      "obs": "o:ocr",
+      "addr": "a:page5-hole",
+      "status": "unreadable",
+      "source_bytes": "Pz8/",
+      "markers": ["gap"],
+      "part_of": "r:page5"
+    },
+    {
+      "id": "r:page5-text",
+      "pin": "pin:scan-1",
+      "obs": "o:ocr",
+      "addr": "a:page5-text",
+      "status": "read",
+      "source_bytes": "T09PIEtWQVJUQQ==",
+      "markers": []
+    }
+  ],
+  "addresses": [
+    { "id": "a:page5", "expand": ["r:page5"] },
+    { "id": "a:page5-hole", "expand": ["r:page5-hole"] },
+    { "id": "a:page5-text", "expand": ["r:page5-text"] },
+    { "id": "a:all", "expand": ["r:page5", "r:page5-hole", "r:page5-text"] }
+  ],
+  "hypotheses": [
+    { "id": "h:ocr", "cf": 800, "producer": "tool", "layer": "0" }
+  ],
+  "observations": [
+    {
+      "id": "o:ocr",
+      "pin": "pin:scan-1",
+      "producer": "tool",
+      "layer": "0",
+      "hypotheses": ["h:ocr"],
+      "checks": [
+        { "check": "k:partial", "result": "pass" }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": "d:gap",
+      "obs": "o:ocr",
+      "severity": "warn",
+      "scope": ["a:page5-hole"],
+      "producer": "tool",
+      "layer": "E"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c:summary",
+      "producer": "model",
+      "layer": "A",
+      "basis": ["o:ocr"],
+      "src": ["a:all"],
+      "cf": 700,
+      "status": "grounded",
+      "marks": ["gap", "partial"],
+      "view": "v:model"
+    }
+  ],
+  "views": [
+    {
+      "id": "v:model",
+      "pin": "pin:scan-1",
+      "budget": 500,
+      "cost": 100,
+      "addresses": [
+        {
+          "address": "a:all",
+          "delivered": true,
+          "marks": ["gap", "partial"],
+          "enumerated": []
+        },
+        {
+          "address": "a:page5-hole",
+          "delivered": true,
+          "marks": ["gap"],
+          "enumerated": []
+        },
+        {
+          "address": "a:page5-text",
+          "delivered": true,
+          "marks": [],
+          "enumerated": [],
+          "bytes": "T09PIEtWQVJUQQ=="
+        }
+      ],
+      "answer": ["c:summary"]
+    }
+  ],
+  "checks": [
+    { "id": "k:partial", "scope": ["a:page5-hole"] }
+  ]
+}

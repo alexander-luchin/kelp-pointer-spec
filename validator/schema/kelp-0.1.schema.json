@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/alexander-luchin/kelp-pointer-spec/schema/kelp-0.1.schema.json",
+  "$ref": "#/$defs/kelp_document",
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1
+    },
+    "base64": {
+      "type": "string",
+      "contentEncoding": "base64"
+    },
+    "kelp_document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kelp_version",
+        "sources",
+        "pins",
+        "regions",
+        "addresses",
+        "hypotheses",
+        "observations",
+        "defects",
+        "claims",
+        "views",
+        "checks"
+      ],
+      "properties": {
+        "kelp_version": { "const": "0.1" },
+        "profile": { "const": "core" },
+        "metadata": { "type": "object" },
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/source" }
+        },
+        "pins": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/pin" }
+        },
+        "regions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/region" }
+        },
+        "addresses": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/address" }
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/hypothesis" }
+        },
+        "observations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/observation" }
+        },
+        "defects": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/defect" }
+        },
+        "claims": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/claim" }
+        },
+        "views": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/view" }
+        },
+        "checks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/check" }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "description": { "type": "string" }
+      }
+    },
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source", "state"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "source": { "$ref": "#/$defs/identifier" },
+        "state": { "type": "object" }
+      }
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "pin", "obs", "addr", "status", "source_bytes", "markers"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "pin": { "$ref": "#/$defs/identifier" },
+        "obs": { "$ref": "#/$defs/identifier" },
+        "addr": { "$ref": "#/$defs/identifier" },
+        "status": { "enum": ["read", "partial", "unreadable"] },
+        "source_bytes": { "$ref": "#/$defs/base64" },
+        "markers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "part_of": { "$ref": "#/$defs/identifier" }
+      }
+    },
+    "address": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "expand"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "expand": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        }
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "cf", "producer", "layer"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "cf": { "type": "integer", "minimum": 0, "maximum": 1000 },
+        "producer": { "enum": ["tool", "model"] },
+        "layer": { "enum": ["0", "E", "A"] }
+      }
+    },
+    "check_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["check", "result"],
+      "properties": {
+        "check": { "$ref": "#/$defs/identifier" },
+        "result": { "enum": ["pass", "fail"] }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "pin", "producer", "layer", "hypotheses", "checks"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "pin": { "$ref": "#/$defs/identifier" },
+        "producer": { "enum": ["tool", "model"] },
+        "layer": { "enum": ["0", "E", "A"] },
+        "hypotheses": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "checks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/check_result" }
+        }
+      }
+    },
+    "defect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "obs", "severity", "scope", "producer", "layer"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "obs": { "$ref": "#/$defs/identifier" },
+        "severity": { "enum": ["info", "warn", "blocking", "fatal"] },
+        "scope": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "producer": { "enum": ["tool", "model"] },
+        "layer": { "enum": ["0", "E", "A"] }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "producer", "layer", "basis", "src", "cf", "status", "marks", "view"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "producer": { "enum": ["tool", "model"] },
+        "layer": { "enum": ["0", "E", "A"] },
+        "basis": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "src": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "cf": { "type": "integer", "minimum": 0, "maximum": 1000 },
+        "status": { "enum": ["grounded", "derived", "ungrounded"] },
+        "marks": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "view": { "$ref": "#/$defs/identifier" }
+      }
+    },
+    "view_address": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["address", "delivered", "marks", "enumerated"],
+      "properties": {
+        "address": { "$ref": "#/$defs/identifier" },
+        "delivered": { "type": "boolean" },
+        "marks": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "enumerated": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "bytes": { "$ref": "#/$defs/base64" }
+      }
+    },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "pin", "budget", "cost", "addresses", "answer"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "pin": { "$ref": "#/$defs/identifier" },
+        "budget": { "type": "integer", "minimum": 0 },
+        "cost": { "type": "integer", "minimum": 0 },
+        "addresses": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/view_address" }
+        },
+        "answer": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "scope"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "scope": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        }
+      }
+    }
+  }
+}
