@@ -1,0 +1,4 @@
+KELP licensing scope
+
+Code: formal/, validator/, tools/ — Apache-2.0 (see LICENSE).
+Specification, articles and documentation: anchor.md, article-*.md, docs/ — CC-BY-4.0 (see LICENSE-docs.md).
