@@ -171,7 +171,7 @@ structure KelpAx (S : KelpSorts) (O : KelpOps S)
   a9  : ∀ v r, r ∈ O.RegPin (O.pin_view v) → O.status r = Status.partial_ →
         ∃ r', r' ∈ O.RegPin (O.pin_view v) ∧ O.partOf r' r ∧
               O.status r' = Status.unreadable ∧ O.covered (O.addr r') v = true
-  a10 : ∀ m a v, m ∈ O.marksA a v →
+  a10 : ∀ m a v, O.covered a v = true → m ∈ O.marksA a v →
         (∃ r r', r ∈ O.expand a ∧ r' ∈ O.expand a ∧ r ≠ r') →
         O.uniform m a = true ∨ O.enumerated m a v = true ∨
         ∃ am, O.covered am v = true ∧
@@ -400,7 +400,7 @@ theorem m0_ok : KelpAx m0S m0O := {
     · refine ⟨MAddr.a0, ?_⟩; ext x; simp [m0O, h]
     · refine ⟨MAddr.aE, ?_⟩; ext x; simp [m0O, h]
   a9 := by intro v r _ hs; cases hs
-  a10 := by intro m a v hm; cases hm
+  a10 := by intro m a v _ hm; cases hm
   a11 := by intro v _; simp [marksV, marksCSet, AddrV, m0O]
   a12a := by intro c hc; have := Set.ext_iff.1 hc (inO ()); simp [m0O] at this
   a12b := by intro c b hb; simp [m0O] at hb; subst hb; exact le_rfl
@@ -483,7 +483,7 @@ structure KelpAxNoA12a (S : KelpSorts) (O : KelpOps S)
   a9  : ∀ v r, r ∈ O.RegPin (O.pin_view v) → O.status r = Status.partial_ →
         ∃ r', r' ∈ O.RegPin (O.pin_view v) ∧ O.partOf r' r ∧
               O.status r' = Status.unreadable ∧ O.covered (O.addr r') v = true
-  a10 : ∀ m a v, m ∈ O.marksA a v →
+  a10 : ∀ m a v, O.covered a v = true → m ∈ O.marksA a v →
         (∃ r r', r ∈ O.expand a ∧ r' ∈ O.expand a ∧ r ≠ r') →
         O.uniform m a = true ∨ O.enumerated m a v = true ∨
         ∃ am, O.covered am v = true ∧
@@ -537,7 +537,7 @@ structure KelpAxNoA12b (S : KelpSorts) (O : KelpOps S)
   a9  : ∀ v r, r ∈ O.RegPin (O.pin_view v) → O.status r = Status.partial_ →
         ∃ r', r' ∈ O.RegPin (O.pin_view v) ∧ O.partOf r' r ∧
               O.status r' = Status.unreadable ∧ O.covered (O.addr r') v = true
-  a10 : ∀ m a v, m ∈ O.marksA a v →
+  a10 : ∀ m a v, O.covered a v = true → m ∈ O.marksA a v →
         (∃ r r', r ∈ O.expand a ∧ r' ∈ O.expand a ∧ r ≠ r') →
         O.uniform m a = true ∨ O.enumerated m a v = true ∨
         ∃ am, O.covered am v = true ∧
@@ -767,7 +767,7 @@ theorem ce1_independent :
         · refine ⟨MAddr.a0, ?_⟩; ext x; simp [ce1O, h]
         · refine ⟨MAddr.aE, ?_⟩; ext x; simp [ce1O, h]
       a9 := by intro v r _ hs; cases hs
-      a10 := by intro m a v hm; cases hm
+      a10 := by intro m a v _ hm; cases hm
       a11 := by intro v _; simp [marksV, marksCSet, AddrV, ce1O]
       a12a := by
         intro c hc
