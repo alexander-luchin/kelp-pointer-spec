@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Formalization — KELP"
+  description="Lean 4 / Mathlib formalization of the KELP core axiomatics, consistency models, and independence results."
+>
+  <section class="page-header">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">KELP</a> / Formalization</div>
+      <p class="eyebrow">Lean 4 · Mathlib</p>
+      <h1>The model, machine-checked.</h1>
+      <p class="lede">
+        The formalization records the sort and operation signature, the core
+        axioms, and explicit models. It is the formal reference, not the
+        executable validator.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap prose">
+      <h2>What is formalized</h2>
+      <ul class="clean">
+        <li>the core sorts, operations, and axiom structure of KELP;</li>
+        <li>a consistency model <code>M0</code>;</li>
+        <li>explicit countermodels <code>CE1</code> and <code>CE2</code> for the independence of A12a and A12b;</li>
+        <li>the A10 formulation with presence in the view: <code>O.covered a v = true</code>.</li>
+      </ul>
+
+      <h2>Build and inspect</h2>
+      <p>
+        The repository pins the Lean toolchain. Build the formal part with:
+      </p>
+      <pre><code>cd formal
+lake build</code></pre>
+      <p>
+        The source is
+        <a href="https://github.com/alexander-luchin/kelp-pointer-spec/blob/main/formal/Formal.lean">formal/Formal.lean</a>.
+      </p>
+
+      <h2>What is not formalized</h2>
+      <ul class="clean">
+        <li>the operational semantics of the Python validator;</li>
+        <li>the bridge that would generate a Lean instance from a JSON document;</li>
+        <li>the claim that every validator-accepted input satisfies every axiom;</li>
+        <li>the full axiom-to-implementation correspondence.</li>
+      </ul>
+
+      <div class="notice">
+        <strong>Scope matters.</strong>
+        A green <code>lake build</code> means the Lean file checks. It does not
+        mean the validator checks the whole model. The site keeps these claims
+        separate on purpose.
+      </div>
+
+      <div class="callout" style="margin-top: 2rem;">
+        <h3>Next</h3>
+        <p>
+          <a href="/validator/">Inspect the executable validator</a> or read the
+          <a href="https://github.com/alexander-luchin/kelp-pointer-spec/blob/main/anchor.md">anchor</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
