@@ -60,9 +60,23 @@ Future pages: `/evidence/`, `/roadmap/`, `/faq/`, `/glossary/`, `/cite/`, `/priv
 
 ## Deployment
 
-Deployment workflow, custom-domain DNS, and hosting are not configured yet.
+GitHub Pages is configured through `.github/workflows/deploy-site.yml`.
+In the repository settings:
 
-The domain `kelp-pointer.com` is registered at REG.RU and currently points to the REG.RU parking page.
+1. **Settings → Pages → Build and deployment**.
+2. Set **Source** to **GitHub Actions**.
+3. Set **Custom domain** to `kelp-pointer.com`.
+4. After DNS is verified, enable **Enforce HTTPS**.
+
+DNS at REG.RU:
+
+- apex `kelp-pointer.com` → A records
+  `185.199.108.153`, `185.199.109.153`,
+  `185.199.110.153`, `185.199.111.153`;
+- `www.kelp-pointer.com` → CNAME `alexander-luchin.github.io`.
+
+The domain is currently parked at REG.RU; the old parking A record must be
+replaced with the GitHub Pages records.
 
 When adding a GitHub Actions workflow for this repository, remember that the repository uses the SHA-256 Git object format:
 
