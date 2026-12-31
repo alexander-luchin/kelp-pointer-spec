@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About — KELP"
+  description="About the KELP research project, its author, status, and contact channels."
+>
+  <section class="page-header">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">KELP</a> / About</div>
+      <p class="eyebrow">About</p>
+      <h1>An independent research project.</h1>
+      <p class="lede">
+        KELP studies how epistemic state can remain addressable when knowledge
+        moves between AI models. The project is public, versioned, and open to
+        technical review.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap prose">
+      <h2>Author</h2>
+      <p>
+        KELP is maintained by <strong>Alexander Luchin</strong>. The work is
+        developed in the open in the
+        <a href="https://github.com/alexander-luchin/kelp-pointer-spec">public repository</a>.
+      </p>
+
+      <h2>Status</h2>
+      <ul class="clean">
+        <li>research prototype, not a production system;</li>
+        <li>validator MVP: <code>KELP/JSON-0.1</code>;</li>
+        <li>Lean 4 formalization of the core axiomatics;</li>
+        <li>articles and audit log are public;</li>
+        <li>independent review and replication are welcome.</li>
+      </ul>
+
+      <h2>What is open</h2>
+      <p>
+        Technical issues, documentation corrections, formalization review,
+        validator edge cases, and independent replication are useful
+        contributions. Please use
+        <a href="https://github.com/alexander-luchin/kelp-pointer-spec/issues">GitHub Issues</a>
+        for technical matters.
+      </p>
+
+      <h2>Licensing</h2>
+      <p>
+        Code is licensed under Apache-2.0; specification, articles, and
+        documentation are licensed under CC-BY-4.0. See
+        <a href="https://github.com/alexander-luchin/kelp-pointer-spec/blob/main/LICENSE">LICENSE</a>,
+        <a href="https://github.com/alexander-luchin/kelp-pointer-spec/blob/main/LICENSE-docs.md">LICENSE-docs.md</a>,
+        and
+        <a href="https://github.com/alexander-luchin/kelp-pointer-spec/blob/main/NOTICE">NOTICE</a>.
+      </p>
+
+      <div class="callout" style="margin-top: 2rem;">
+        <h3>Contact</h3>
+        <p>
+          For research collaboration or review, open an issue in the repository
+          or use the contact details published there. No contact form or tracking
+          is used on this site.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

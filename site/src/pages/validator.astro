@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Validator — KELP"
+  description="KELP/JSON-0.1: a deterministic MVP validator with wf1–wf8 checks, tests, fixtures, and a JSON report."
+>
+  <section class="page-header">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">KELP</a> / Validator</div>
+      <p class="eyebrow">KELP/JSON-0.1</p>
+      <h1>Check the finite profile.</h1>
+      <p class="lede">
+        A deterministic Python validator for a finite JSON representation of
+        KELP. It checks a defined subset of the axiomatics and reports coverage;
+        it does not claim to certify the whole model.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+      <div class="grid two">
+        <div class="prose">
+          <h2>What it checks</h2>
+          <p>
+            The MVP profile checks <code>wf1–wf8</code> for the first eight
+            requirements. The current coverage includes A1–A3, A6–A7, A9–A14,
+            and A16. Every check is deterministic; no model call and no network
+            access is required.
+          </p>
+          <ul class="clean">
+            <li>structural references, record layers, and version metadata;</li>
+            <li>pins, region coverage, status, and source scope;</li>
+            <li>basis, confidence, cap, and confidence non-amplification;</li>
+            <li>markers and their inheritance in views;</li>
+            <li>defects, failed checks, and blocking relations.</li>
+          </ul>
+        </div>
+        <div class="callout">
+          <h3>What it does not do</h3>
+          <ul class="clean">
+            <li>does not prove the Lean model;</li>
+            <li>does not cover A4 history, A5 identity, or A15 canonicalization;</li>
+            <li>does not yet implement full A8, C4 cost recomputation, or C5 <code>fatal ⇒ unreadable</code>;</li>
+            <li>does not replace the anchor or the Lean formalization.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="prose" style="margin-top: 2rem;">
+        <h2>Run it locally</h2>
+        <p>
+          The validator requires Python 3.11 or newer and has no third-party
+          runtime dependencies.
+        </p>
+        <pre><code>cd validator
+python -m unittest discover -s tests -v
+python -m kelp_validator examples/valid_scan.json
+python -m kelp_validator examples/valid_telemetry.json
+python -m kelp_validator examples/invalid_marker.json</code></pre>
+        <p class="small muted">
+          The invalid marker fixture exits with code 1 and reports <code>WF5_MARKER</code>.
+        </p>
+
+        <h2>Coverage</h2>
+        <table>
+          <thead>
+            <tr><th>Area</th><th>Status in the MVP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A1–A3, A6–A7</td><td>checked</td></tr>
+            <tr><td>A9–A14</td><td>checked</td></tr>
+            <tr><td>A16</td><td>checked</td></tr>
+            <tr><td>A4, A5, A15</td><td>not covered yet</td></tr>
+            <tr><td>Full A8</td><td>not covered yet</td></tr>
+            <tr><td>C4 cost recomputation</td><td>not covered yet</td></tr>
+            <tr><td>C5 <code>fatal ⇒ unreadable</code></td><td>not covered yet</td></tr>
+            <tr><td>Validator ↔ Lean bridge</td><td>future work</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          The source, JSON Schema, fixtures, tests, and exact diagnostic codes are
+          in the
+          <a href="https://github.com/alexander-luchin/kelp-pointer-spec/tree/main/validator">validator directory</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

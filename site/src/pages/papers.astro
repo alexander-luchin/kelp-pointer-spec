@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Papers — KELP"
+  description="KELP articles, preprints, source files, and citation information."
+>
+  <section class="page-header">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">KELP</a> / Papers</div>
+      <p class="eyebrow">Papers</p>
+      <h1>Writing the problem down.</h1>
+      <p class="lede">
+        The articles define the problem, the language, and the research
+        programme. They are research drafts, not peer-reviewed final results.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+      <div class="grid two">
+        <article class="card">
+          <span class="tag">Article 01.1 · Russian</span>
+          <h3>KELP. Часть 1. Задача сохранения эпистемического состояния и постановка проблемы</h3>
+          <p>
+            The first part of the article series: the problem class, the
+            pipeline of interpreters, and the requirements that motivate KELP.
+          </p>
+          <p class="small" style="margin-top: 1rem;">
+            <a href="https://github.com/alexander-luchin/kelp-pointer-spec/blob/main/article-01.1.md">Markdown source ↗</a>
+            ·
+            <a href="https://github.com/alexander-luchin/kelp-pointer-spec/blob/main/article-01.1.docx">DOCX ↗</a>
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="tag">Artifact</span>
+          <h3>The specification behind the paper</h3>
+          <p>
+            The current fixed anchor contains the definitions, axioms, and audit
+            journal. The Lean formalization and the validator are separate
+            artifacts linked from this site.
+          </p>
+          <p class="small" style="margin-top: 1rem;">
+            <a href="https://github.com/alexander-luchin/kelp-pointer-spec/blob/main/anchor.md">anchor.md ↗</a>
+            ·
+            <a href="/formal/">Formalization</a>
+            ·
+            <a href="/validator/">Validator</a>
+          </p>
+        </article>
+      </div>
+
+      <div class="prose" style="margin-top: 2rem;">
+        <h2>How to cite</h2>
+        <p>
+          Until a DOI is assigned, cite the repository artifact and the article
+          version. Update the citation when a published version is available.
+        </p>
+        <pre><code>@misc&#123;luchin2026kelp,
+  author = &#123;Luchin, Alexander&#125;,
+  title  = &#123;KELP. Part 1: The Problem of Preserving Epistemic State&#125;,
+  year   = &#123;2026&#125;,
+  note   = &#123;Preprint, in Russian&#125;,
+  url    = &#123;https://github.com/alexander-luchin/kelp-pointer-spec&#125;
+&#125;</code></pre>
+
+        <h2>Status</h2>
+        <ul class="clean">
+          <li>Article 01.1: research draft, Russian;</li>
+          <li>Anchor: fixed with an explicit audit journal;</li>
+          <li>Validator: MVP profile <code>KELP/JSON-0.1</code>;</li>
+          <li>Lean: core formalization and consistency/independence models;</li>
+          <li>Peer review and DOI: not assigned yet.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

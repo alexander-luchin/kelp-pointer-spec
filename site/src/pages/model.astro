@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="The model — KELP"
+  description="KELP is a model for addressable epistemic state: observations, evidence and defects, claims, views, pins, and bounds."
+>
+  <section class="page-header">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">KELP</a> / Model</div>
+      <p class="eyebrow">The model</p>
+      <h1>Knowledge with an address.</h1>
+      <p class="lede">
+        KELP is a model of epistemic state. It is not an LLM, a prompt format,
+        or a retrieval pipeline. It describes what must remain addressable when
+        knowledge passes between models.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap prose">
+      <h2>Why a pointer?</h2>
+      <p>
+        A summary answers a question but usually discards how the answer was
+        obtained. A pointer keeps the path back to the observations, evidence,
+        defects, and claims that made the answer possible. KELP makes that path
+        part of the transferred state.
+      </p>
+      <p>
+        The word <em>lossless</em> in the name is a research aim, not a promise
+        that no information can ever be lost. The model requires losses to be
+        explicit: a missing region has a status, a failed check leaves a defect,
+        and a claim cannot silently acquire more confidence than its basis.
+      </p>
+
+      <h2>Three layers</h2>
+      <div class="grid three" style="margin: 1.5rem 0;">
+        <article class="card">
+          <span class="tag">KELP/0</span>
+          <h3>Observations</h3>
+          <p>
+            Tool-produced records grounded in a source: reads, scans, extracts,
+            measurements. Observations are leaves of the claim basis.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag">KELP/E</span>
+          <h3>Evidence and defects</h3>
+          <p>
+            Findings about observations: checks, failures, uncertainty, and
+            blocking defects. They stay in the tool layer and do not become
+            claims by themselves.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag">KELP/A</span>
+          <h3>Claims</h3>
+          <p>
+            Model statements with explicit basis, source scope, confidence, and
+            cap. The model layer is distinct from the tool layers.
+          </p>
+        </article>
+      </div>
+
+      <h2>Core vocabulary</h2>
+      <table>
+        <thead>
+          <tr><th>Term</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Reg</code></td><td>A region of the source state.</td></tr>
+          <tr><td><code>Addr</code></td><td>An address unit; <code>addr(r)</code> is the address of a region.</td></tr>
+          <tr><td><code>View</code></td><td>A bounded projection of the source, with a pin and a budget.</td></tr>
+          <tr><td><code>Clm</code></td><td>A claim, with basis, source, status, confidence, and cap.</td></tr>
+          <tr><td><code>marks</code></td><td>Markers on address units; views inherit markers from their present units.</td></tr>
+          <tr><td><code>cap</code></td><td>A ceiling on confidence, derived from the basis and defects.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>What KELP is not</h2>
+      <ul class="clean">
+        <li>It is not a replacement for Lean or a proof assistant.</li>
+        <li>It is not a claim that all context loss can be eliminated.</li>
+        <li>It is not a benchmark result or a production API.</li>
+        <li>It is not a promise that every axiom is implemented by the current validator.</li>
+      </ul>
+
+      <h2>The source of truth</h2>
+      <p>
+        The precise definitions and axioms live in the
+        <a href="https://github.com/alexander-luchin/kelp-pointer-spec/blob/main/anchor.md">anchor</a>.
+        This page is an orientation layer, not a substitute for the formal text.
+        The current machine-checked core is in
+        <a href="https://github.com/alexander-luchin/kelp-pointer-spec/blob/main/formal/Formal.lean">Formal.lean</a>.
+      </p>
+
+      <div class="callout" style="margin-top: 2rem;">
+        <h3>Continue</h3>
+        <p>
+          <a href="/validator/">See what the executable validator checks</a>,
+          or read <a href="/formal/">what is formalized in Lean</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

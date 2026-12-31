@@ -1,0 +1,34 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: '/model/', label: 'Model' },
+  { href: '/validator/', label: 'Validator' },
+  { href: '/formal/', label: 'Formalization' },
+  { href: '/papers/', label: 'Papers' },
+  { href: '/about/', label: 'About' },
+];
+
+function isActive(href: string) {
+  if (href === '/') return path === '/';
+  return path === href || path.startsWith(href);
+}
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="KELP home">
+      <img class="brand-mark" src="/favicon.svg" alt="" width="32" height="32" />
+      <span>KELP</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      {links.map((link) => (
+        <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
+          {link.label}
+        </a>
+      ))}
+      <a class="nav-github" href="https://github.com/alexander-luchin/kelp-pointer-spec" rel="noopener">
+        GitHub ↗
+      </a>
+    </nav>
+  </div>
+</header>

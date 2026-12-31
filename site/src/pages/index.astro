@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Research prototype · KELP/JSON-0.1</p>
+      <h1>
+        KELP
+        <span class="wordmark-sub">Knowledge Epistemic<br />Lossless Pointer</span>
+      </h1>
+      <p class="lede">
+        A precise model, executable validator, and Lean formalization for
+        provenance-preserving knowledge transfer between AI models.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="/model/">Read the model</a>
+        <a class="button secondary" href="/validator/">Run the validator</a>
+        <a class="button secondary" href="/formal/">Lean formalization</a>
+        <a class="button quiet" href="/papers/">Papers</a>
+      </div>
+      <div class="status-row" aria-label="Project status">
+        <span class="pill accent">Research prototype</span>
+        <span class="pill">KELP/JSON-0.1</span>
+        <span class="pill">Lean 4</span>
+        <span class="pill">Apache-2.0 / CC-BY-4.0</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="prose">
+        <p class="eyebrow">The problem</p>
+        <h2>When knowledge changes hands, its provenance usually does not.</h2>
+        <p>
+          In a chain of OCR, extraction, small models, and large models, a claim may
+          survive while its basis, uncertainty, defects, and view boundaries disappear.
+          The next model receives a confident assertion and cannot see what was read,
+          what was only a hypothesis, or what was never delivered at all.
+        </p>
+        <p>
+          KELP is a model for making those epistemic states addressable. It does not
+          promise that every loss can be eliminated. It makes the loss explicit,
+          inspectable, and part of the representation that is passed forward.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">A pointer, not a summary</p>
+          <h2>Three layers. One addressable state.</h2>
+        </div>
+      </div>
+      <div class="grid three">
+        <article class="card">
+          <span class="tag">KELP/0</span>
+          <h3>Observations</h3>
+          <p>
+            Source-grounded records produced by tools: reads, scans, measurements,
+            and their pins. They remain the anchor of the state.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag">KELP/E</span>
+          <h3>Evidence and defects</h3>
+          <p>
+            Findings about the observations: checks, failures, uncertainty, and
+            blocking defects. Evidence is not silently promoted to a claim.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag">KELP/A</span>
+          <h3>Claims</h3>
+          <p>
+            Model statements with an explicit basis, source scope, confidence, and
+            cap. A claim is not allowed to authorize its own confidence.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Evidence</p>
+          <h2>What is already checkable</h2>
+        </div>
+        <a class="small" href="https://github.com/alexander-luchin/kelp-pointer-spec">Source repository ↗</a>
+      </div>
+      <div class="grid three">
+        <article class="card">
+          <span class="tag">Lean 4</span>
+          <h3>Formal core</h3>
+          <p>
+            The core axiomatics is formalized in Lean 4 with Mathlib. The build
+            includes consistency and independence models; the repository records
+            exactly what is formalized and what is not.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag">KELP/JSON-0.1</span>
+          <h3>Executable validator</h3>
+          <p>
+            A deterministic Python validator checks <code>wf1–wf8</code> over a
+            finite JSON profile, with 23 tests and explicit negative fixtures.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag">Specification</span>
+          <h3>Public anchor</h3>
+          <p>
+            The anchor, audit journal, articles, and implementation are versioned
+            in one public repository, with CI and a daily off-site backup.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid two">
+        <div>
+          <p class="eyebrow">Current limits</p>
+          <h2>What is deliberately not claimed</h2>
+          <div class="notice">
+            <strong>This is a research prototype, not a production system.</strong>
+            The validator covers a finite profile; the Lean formalization covers
+            the core axiomatics. Some axioms and bridge checks remain open.
+          </div>
+          <ul class="clean">
+            <li>A4 history, A5 identity, and A15 canonicalization remain outside the MVP validator.</li>
+            <li>Full A8 aggregate coverage, C4 cost recomputation, and C5 <code>fatal ⇒ unreadable</code> are not complete.</li>
+            <li>The validator is not a proof assistant and does not replace Lean.</li>
+            <li>No claim is made that KELP prevents all errors or hallucinations.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">Start here</p>
+          <h2>Choose your path</h2>
+          <div class="grid">
+            <article class="card">
+              <span class="tag">For researchers</span>
+              <h3><a href="/model/">Understand the model</a></h3>
+              <p>Read the problem, the layers, and the role of claims, evidence, and views.</p>
+            </article>
+            <article class="card">
+              <span class="tag">For engineers</span>
+              <h3><a href="/validator/">Run the validator</a></h3>
+              <p>Install the CLI, check the JSON profile, and see the known coverage gaps.</p>
+            </article>
+            <article class="card">
+              <span class="tag">For reviewers</span>
+              <h3><a href="/formal/">Inspect the formalization</a></h3>
+              <p>See what is proved in Lean, what is modeled, and what remains future work.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
