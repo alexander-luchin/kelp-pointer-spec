@@ -3,6 +3,9 @@
 
 from __future__ import annotations
 
+import json
+
+from .canonical import CanonicalizationError, canonical_bytes
 from .diagnostics import ValidationReport
 from .structure import Index
 
@@ -426,7 +429,7 @@ def wf5(index: Index, report: ValidationReport) -> None:
 
 
 def wf6(index: Index, report: ValidationReport) -> None:
-    """Pin binding (A3) and pin consistency; A4/A5/A15 are deferred."""
+    """Pin binding (A3) and canonical-form consistency (A15)."""
 
     for region_id, region in index.regions.items():
         observation = index.observations[region["obs"]]
@@ -437,6 +440,30 @@ def wf6(index: Index, report: ValidationReport) -> None:
                 check="WF6",
                 path=_path(index, region_id),
                 axiom="A3",
+            )
+
+    # A15 is a universal property of sem/canon.  At the document level this
+    # check verifies that canonicalization is defined and idempotent; the
+    # semantic equivalence property itself is covered by the canonical tests.
+    try:
+        first = canonical_bytes(index.doc)
+        second = canonical_bytes(json.loads(first.decode("utf-8")))
+    except (CanonicalizationError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        report.add(
+            "WF6_CANON",
+            f"canonicalization failed: {exc}",
+            check="WF6",
+            path="$",
+            axiom="A15",
+        )
+    else:
+        if first != second:
+            report.add(
+                "WF6_CANON",
+                "canonicalization is not idempotent",
+                check="WF6",
+                path="$",
+                axiom="A15",
             )
 
 

@@ -26,7 +26,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <h2>What it checks</h2>
           <p>
             The MVP profile checks <code>wf1–wf8</code> for the first eight
-            requirements. The current coverage includes A1–A3, A6–A7, A9–A14,
+            requirements. The current coverage includes A1–A3, A6–A7, A9–A15,
             and A16. Every check is deterministic; no model call and no network
             access is required.
           </p>
@@ -42,7 +42,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <h3>What it does not do</h3>
           <ul class="clean">
             <li>does not prove the Lean model;</li>
-            <li>does not cover A4 history, A5 identity, or A15 canonicalization;</li>
+            <li>does not cover A4 history or A5 identity;</li>
             <li>does not yet implement full A8, C4 cost recomputation, or C5 <code>fatal ⇒ unreadable</code>;</li>
             <li>does not replace the anchor or the Lean formalization.</li>
           </ul>
@@ -72,8 +72,9 @@ python -m kelp_validator examples/invalid_marker.json</code></pre>
           <tbody>
             <tr><td>A1–A3, A6–A7</td><td>checked</td></tr>
             <tr><td>A9–A14</td><td>checked</td></tr>
+            <tr><td>A15</td><td>canonicalization checked; universal implication covered by tests</td></tr>
             <tr><td>A16</td><td>checked</td></tr>
-            <tr><td>A4, A5, A15</td><td>not covered yet</td></tr>
+            <tr><td>A4, A5</td><td>not covered yet</td></tr>
             <tr><td>Full A8</td><td>not covered yet</td></tr>
             <tr><td>C4 cost recomputation</td><td>not covered yet</td></tr>
             <tr><td>C5 <code>fatal ⇒ unreadable</code></td><td>not covered yet</td></tr>

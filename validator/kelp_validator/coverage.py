@@ -38,10 +38,10 @@ WF_CHECKS: dict[str, dict[str, object]] = {
         "axioms": ["A10", "A11"],
     },
     "WF6": {
-        "title": "Pins and reproducibility",
+        "title": "Pins, reproducibility and canonical form",
         "requirements": ["Req6"],
-        "axioms": ["A3"],
-        "note": "A4, A5 and A15 are deferred; history, same-claims and canonical uniqueness are not checked in 0.1.",
+        "axioms": ["A3", "A15"],
+        "note": "A4 and A5 are deferred; A15 is checked through WF6_CANON (defined and idempotent canonicalization).",
     },
     "WF7": {
         "title": "Deterministic checks and blocking defects",
@@ -72,6 +72,7 @@ COVERAGE: dict[str, object] = {
         "A12",
         "A13",
         "A14",
+        "A15",
         "A16",
     ],
     "partial": {
@@ -81,11 +82,12 @@ COVERAGE: dict[str, object] = {
     "deferred": {
         "A4": "version history / immutability",
         "A5": "same(r,r') claims across pins",
-        "A15": "canonical uniqueness of semantic state",
     },
     "conventions": {
         "C1": "sort-to-layer/profile mapping is enforced in WF3",
         "C5": "severity -> (cap, blocks) mapping is used; fatal -> unreadable consistency is deferred",
+        "C7": "canonical JSON profile from ADR-0002 is implemented in canonical.py",
+        "C14": "factorization F1-F7 from ADR-0002 is implemented in canonical.py",
     },
     "meta": {
         "M1": "tested with scan and telemetry fixtures; core code has no domain branches",
