@@ -7,7 +7,7 @@ Static research site for `kelp-pointer.com`, built with Astro.
 - Astro 7, static output;
 - plain CSS, no UI framework and no client-side JavaScript;
 - Markdown/MDX-ready content;
-- no analytics, no cookies, no backend.
+- cookieless aggregate analytics via GoatCounter, no cookies, no backend.
 
 ## Requirements
 

@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Privacy — KELP"
-  description="KELP site privacy: static pages, no analytics, no cookies, no third-party scripts."
+  description="KELP site privacy: static pages, cookieless aggregate analytics, no cookies or accounts."
 >
   <section class="page-header">
     <div class="wrap">
@@ -12,8 +12,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p class="eyebrow">Privacy</p>
       <h1>Nothing to profile.</h1>
       <p class="lede">
-        This is a static research site. It does not include analytics, advertising,
-        cookies, or third-party scripts.
+        This is a static research site. It uses GoatCounter for aggregate,
+        cookieless page counts. There is no advertising, no account, and no
+        personal profiling.
       </p>
     </div>
   </section>
@@ -24,6 +25,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <ul class="clean">
         <li>serves static HTML and assets;</li>
         <li>links to GitHub and other external services;</li>
+        <li>loads a small GoatCounter script for aggregate page counts;</li>
         <li>stores no account data and offers no login.</li>
       </ul>
 
@@ -31,8 +33,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p>
         The hosting provider may keep standard access logs (for example, IP
         address, time, requested path, and user agent) for operation and
-        security. Those logs are governed by the provider's policy. No
-        analytics product is embedded in the site.
+        security. Those logs are governed by the provider's policy.
+      </p>
+
+      <h2>Aggregate statistics</h2>
+      <p>
+        The site uses <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>,
+        a privacy-friendly, open-source analytics service, to count page views.
+        GoatCounter does not set cookies or use persistent identifiers. It stores
+        aggregate information such as page path, referrer, browser, screen width,
+        language, and approximate country; it does not store IP addresses or
+        full user-agent strings. See the
+        <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter privacy policy</a>.
       </p>
 
       <h2>Cookies</h2>
