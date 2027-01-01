@@ -1,13 +1,15 @@
 {
   "upload_type": "publication",
   "publication_type": "preprint",
+  "doi": "10.5281/zenodo.25862695",
+  "conceptdoi": "10.5281/zenodo.25862694",
   "title": "KELP. Часть 1. Задача сохранения эпистемического состояния и постановка проблемы",
   "description": "KELP (Knowledge Epistemic Lossless Pointer) — исследовательская программа о сохранении эпистемического состояния при прохождении документов через OCR, малые и большие языковые модели и инструменты.\n\nВ статье вводится класс задач адресуемо-обратимого представления источников и язык KELP. Формулируются требования полноты покрытия, конечного бюджета, запрета самоавторизации уверенности, наследования маркеров и канонической единственности. Даётся обзор существующих решений — OCR-форматов, провенанса, агентных протоколов, сжатия и RAG — и показывается, почему их комбинация всё ещё не закрывает задачу.\n\nФормальная аксиоматика, доменная нейтральность, доказательство совместности и машинная проверка в Lean 4 рассматриваются в следующих частях. Это препринт и исследовательский черновик, не прошедший рецензирование.\n\nKELP (Knowledge Epistemic Lossless Pointer) is a research programme on preserving epistemic state when documents pass through OCR, small models, large models, and tools. Part 1 introduces the problem class of addressable, reversible source representation and the KELP language; it formulates requirements for coverage, finite budget, non-amplification of confidence, marker inheritance, and canonical uniqueness, and reviews related work. This is a preprint / research draft, not a peer-reviewed publication.",
   "creators": [
     {
-      "name": "Luchin, Alexander",
+      "name": "Luchin, Alex",
       "orcid": "0009-0006-8972-0945",
-      "affiliation": "Independent researcher"
+      "affiliation": "KELP research project"
     }
   ],
   "publication_date": "2027-01-01",

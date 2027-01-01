@@ -29,6 +29,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             pipeline of interpreters, and the requirements that motivate KELP.
           </p>
           <p class="small" style="margin-top: 1rem;">
+            <a href="https://doi.org/10.5281/zenodo.25862695">DOI ↗</a>
+            ·
             <a href="https://github.com/alexander-luchin/kelp-pointer-spec/blob/main/article-01.1.pdf">PDF ↗</a>
             ·
             <a href="https://github.com/alexander-luchin/kelp-pointer-spec/blob/main/article-01.1-2027-01-01.zip">ZIP ↗</a>
@@ -60,24 +62,28 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="prose" style="margin-top: 2rem;">
         <h2>How to cite</h2>
         <p>
-          Until a DOI is assigned, cite the repository artifact and the article
-          version. Update the citation when a published version is available.
+          Article 01.1 has a preprint DOI. Cite the Zenodo record for the
+          article version; cite the repository separately once its DOI is
+          assigned.
         </p>
-        <pre><code>@misc&#123;luchin2026kelp,
-  author = &#123;Luchin, Alexander&#125;,
-  title  = &#123;KELP. Part 1: The Problem of Preserving Epistemic State&#125;,
-  year   = &#123;2026&#125;,
-  note   = &#123;Preprint, in Russian&#125;,
-  url    = &#123;https://github.com/alexander-luchin/kelp-pointer-spec&#125;
+        <pre><code>@misc&#123;luchin2027kelp,
+  author    = &#123;Luchin, Alex&#125;,
+  title     = &#123;KELP. Часть 1. Задача сохранения эпистемического
+               состояния и постановка проблемы&#125;,
+  year      = &#123;2027&#125;,
+  publisher = &#123;Zenodo&#125;,
+  doi       = &#123;10.5281/zenodo.25862695&#125;,
+  url       = &#123;https://doi.org/10.5281/zenodo.25862695&#125;,
+  note      = &#123;Preprint, in Russian&#125;
 &#125;</code></pre>
 
         <h2>Status</h2>
         <ul class="clean">
-          <li>Article 01.1: research draft, Russian;</li>
+          <li>Article 01.1: preprint, Russian, DOI <a href="https://doi.org/10.5281/zenodo.25862695">10.5281/zenodo.25862695</a>;</li>
           <li>Anchor: fixed with an explicit audit journal;</li>
           <li>Validator: MVP profile <code>KELP/JSON-0.1</code>;</li>
           <li>Lean: core formalization and consistency/independence models;</li>
-          <li>Peer review and DOI: not assigned yet.</li>
+          <li>Peer review: not assigned yet; repository DOI: pending.</li>
         </ul>
       </div>
     </div>

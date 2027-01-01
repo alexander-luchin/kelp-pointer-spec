@@ -11,9 +11,9 @@ abstract: >-
   CC-BY-4.0. The article is a preprint and has not been peer-reviewed.
 authors:
   - family-names: "Luchin"
-    given-names: "Alexander"
+    given-names: "Alex"
     orcid: "https://orcid.org/0009-0006-8972-0945"
-    affiliation: "Independent researcher"
+    affiliation: "KELP research project"
 version: "0.1.0"
 date-released: "2027-01-01"
 license: "Apache-2.0"
@@ -33,9 +33,11 @@ preferred-citation:
   title: "KELP. Часть 1. Задача сохранения эпистемического состояния и постановка проблемы"
   authors:
     - family-names: "Luchin"
-      given-names: "Alexander"
+      given-names: "Alex"
       orcid: "https://orcid.org/0009-0006-8972-0945"
-      affiliation: "Independent researcher"
+      affiliation: "KELP research project"
   year: 2027
   license: "CC-BY-4.0"
-  url: "https://kelp-pointer.com/papers/"
+  doi: "10.5281/zenodo.25862695"
+  publisher: "Zenodo"
+  url: "https://doi.org/10.5281/zenodo.25862695"

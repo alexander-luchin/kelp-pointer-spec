@@ -8,6 +8,7 @@ KELP: context transfer between AI models without hidden loss of epistemic state
 
 ## Цитирование и артефакты
 
+- Статья 01.1, препринт: [10.5281/zenodo.25862695](https://doi.org/10.5281/zenodo.25862695).
 - [CITATION.cff](CITATION.cff) — метаданные для цитирования репозитория и статьи.
 - [article-01.1.pdf](article-01.1.pdf) — PDF статьи 01.1.
 - [article-01.1-2027-01-01.zip](article-01.1-2027-01-01.zip) — статья в PDF, Markdown и DOCX.

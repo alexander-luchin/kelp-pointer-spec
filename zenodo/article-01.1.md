@@ -1,5 +1,8 @@
 # Zenodo article metadata
 
+Published DOI: [10.5281/zenodo.25862695](https://doi.org/10.5281/zenodo.25862695)  
+Concept DOI: [10.5281/zenodo.25862694](https://doi.org/10.5281/zenodo.25862694)
+
 ## Title
 
 KELP. Часть 1. Задача сохранения эпистемического состояния и постановка проблемы
@@ -10,9 +13,9 @@ Publication → Preprint
 
 ## Creators
 
-- Luchin, Alexander
+- Luchin, Alex
 - ORCID: https://orcid.org/0009-0006-8972-0945
-- Affiliation: Independent researcher
+- Affiliation: KELP research project
 - Language: Russian
 - Publication date: 2027-01-01
 - Version: 1.0

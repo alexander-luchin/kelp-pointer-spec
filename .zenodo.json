@@ -3,9 +3,9 @@
   "description": "KELP (Knowledge Epistemic Lossless Pointer) is a research programme on preserving epistemic state when documents move through OCR, small language models, large language models, and tools. The repository contains the anchor specification, the KELP/JSON-0.1 executable validator, a Lean 4 formalization of the core axiomatics, and the research articles. Code is licensed under Apache-2.0; the specification, articles, and documentation are licensed under CC-BY-4.0. This is a research prototype, not a production system.",
   "creators": [
     {
-      "name": "Luchin, Alexander",
+      "name": "Luchin, Alex",
       "orcid": "0009-0006-8972-0945",
-      "affiliation": "Independent researcher"
+      "affiliation": "KELP research project"
     }
   ],
   "upload_type": "software",
@@ -24,6 +24,11 @@
     "addressability"
   ],
   "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25862695",
+      "relation": "hasPart",
+      "scheme": "doi"
+    },
     {
       "identifier": "https://kelp-pointer.com",
       "relation": "isDocumentedBy",

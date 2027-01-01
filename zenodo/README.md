@@ -1,13 +1,16 @@
 # Zenodo upload plan
 
-Prepared 2027-01-01. DOI records themselves are created in Zenodo; this
-repository contains the files and metadata to publish them.
+Prepared 2027-01-01. The article record is published:
+[10.5281/zenodo.25862695](https://doi.org/10.5281/zenodo.25862695)
+(concept DOI: `10.5281/zenodo.25862694`).
 
-## Recommended identity
+The repository DOI is still pending.
 
-- Author: **Luchin, Alexander**.
+## Published article identity
+
+- Author: **Luchin, Alex**.
 - ORCID: `https://orcid.org/0009-0006-8972-0945`.
-- Affiliation: **Independent researcher** (recommended; see alternatives below).
+- Affiliation: **KELP research project**.
 - Publication date: **2027-01-01**.
 - Article version: **1.0**.
 - Repository version: **0.1.0**, tag `v0.1.0`.
@@ -15,67 +18,30 @@ repository contains the files and metadata to publish them.
 - Repository license: **Apache-2.0** for code; **CC-BY-4.0** for specification,
   articles, and documentation.
 
-### Affiliation options
+### Affiliation note
 
-1. `Independent researcher` — recommended: honest, does not invent an
-   institution, consistent with the site and ORCID.
-2. `KELP research project` — project-level identity; acceptable, but not an
-   employer or a formal organization.
-3. A real university, laboratory, or company, if one actually supports the
-   work.
-4. Leave the field empty if the journal/Zenodo allows it.
-
-Do not use an institution that did not employ or host the work. If the journal
-asks for an "organization", ask the editorial office whether
-`Independent researcher` is acceptable.
-
-## Article DOI
-
-Create a **separate manual Zenodo record** for the article. Do not use the
-GitHub integration for this record: it would archive the whole repository.
-
-Files to upload:
-
-- `article-01.1.pdf`;
-- `article-01.1-2027-01-01.zip` (PDF + Markdown + DOCX).
-
-UI fields:
-
-```text
-Resource type: Publication → Preprint
-Title: KELP. Часть 1. Задача сохранения эпистемического состояния
-       и постановка проблемы
-Creator: Luchin, Alexander
-ORCID: https://orcid.org/0009-0006-8972-0945
-Affiliation: Independent researcher
-Publication date: 2027-01-01
-Version: 1.0
-Language: Russian
-License: CC-BY-4.0
-```
-
-Copy the description and keywords from `article-01.1.json` or
-`article-01.1.md`. Publish and copy the article DOI.
+The published article uses `KELP research project`. It is a project-level
+identity, not a formal employer. `Independent researcher` remains a good
+alternative if the article record is edited later; do not invent an institution.
 
 ## Repository DOI
 
-After the article DOI exists:
+The article DOI is already available and is recorded in `.zenodo.json` and
+`CITATION.cff`. To obtain the repository DOI:
 
 1. In Zenodo, open **Settings → GitHub** and connect the GitHub account.
 2. Enable the repository `alexander-luchin/kelp-pointer-spec`.
-3. Update `.zenodo.json` and `CITATION.cff` with the article DOI and commit.
-4. Create a GitHub Release with tag `v0.1.0` and title
+3. Create a GitHub Release with tag `v0.1.0` and title
    `KELP: Knowledge Epistemic Lossless Pointer`.
-5. Zenodo will archive the release and mint the repository DOI (version DOI
+4. Zenodo will archive the release and mint the repository DOI (version DOI
    plus concept DOI).
 
 Use the **concept DOI** for "the KELP repository in general"; use the version
 DOI for the exact `v0.1.0` release.
 
-After both DOIs are issued, update:
+After the repository DOI is issued, update:
 
-- `CITATION.cff` (repository DOI and article DOI);
-- `zenodo/article-01.1.json` related identifiers;
+- `CITATION.cff` (repository DOI);
 - `zenodo/README.md`;
 - site `/papers/` BibTeX and status;
 - root `README.md`.
