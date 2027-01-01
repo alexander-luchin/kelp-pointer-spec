@@ -17,6 +17,11 @@ authors:
 version: "0.1.0"
 date-released: "2027-01-01"
 license: "Apache-2.0"
+doi: "10.5281/zenodo.25863244"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25863243"
+    description: "Concept DOI for all KELP repository versions"
 repository-code: "https://github.com/alexander-luchin/kelp-pointer-spec"
 url: "https://kelp-pointer.com"
 keywords:

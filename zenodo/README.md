@@ -1,10 +1,11 @@
 # Zenodo upload plan
 
-Prepared 2027-01-01. The article record is published:
-[10.5281/zenodo.25862695](https://doi.org/10.5281/zenodo.25862695)
-(concept DOI: `10.5281/zenodo.25862694`).
+Prepared 2027-01-01. Both records are published.
 
-The repository DOI is still pending.
+- Article preprint DOI: [10.5281/zenodo.25862695](https://doi.org/10.5281/zenodo.25862695)
+  (concept DOI: `10.5281/zenodo.25862694`).
+- Repository version DOI (v0.1.0): [10.5281/zenodo.25863244](https://doi.org/10.5281/zenodo.25863244).
+- Repository concept DOI: [10.5281/zenodo.25863243](https://doi.org/10.5281/zenodo.25863243).
 
 ## Published article identity
 
@@ -26,25 +27,16 @@ alternative if the article record is edited later; do not invent an institution.
 
 ## Repository DOI
 
-The article DOI is already available and is recorded in `.zenodo.json` and
-`CITATION.cff`. To obtain the repository DOI:
+The repository record is published:
 
-1. In Zenodo, open **Settings → GitHub** and connect the GitHub account.
-2. Enable the repository `alexander-luchin/kelp-pointer-spec`.
-3. Create a GitHub Release with tag `v0.1.0` and title
-   `KELP: Knowledge Epistemic Lossless Pointer`.
-4. Zenodo will archive the release and mint the repository DOI (version DOI
-   plus concept DOI).
+```text
+Version DOI (v0.1.0): 10.5281/zenodo.25863244
+Concept DOI:          10.5281/zenodo.25863243
+```
 
 Use the **concept DOI** for "the KELP repository in general"; use the version
-DOI for the exact `v0.1.0` release.
-
-After the repository DOI is issued, update:
-
-- `CITATION.cff` (repository DOI);
-- `zenodo/README.md`;
-- site `/papers/` BibTeX and status;
-- root `README.md`.
+DOI for the exact `v0.1.0` release. `.zenodo.json` and `CITATION.cff` now
+record the article DOI and the repository DOI.
 
 ## Files
 
