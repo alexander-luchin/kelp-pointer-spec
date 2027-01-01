@@ -142,7 +142,7 @@ $$
 $$
 \mathrm{silent\_loss}(v)=
 \begin{cases}
-0, & R=\varnothing,\\[4pt]
+0, & R=\varnothing,\\
 \dfrac{\left|\{r\in R:\neg\exists a\in\mathrm{Addr}(v):r\in\mathrm{expand}(a)\}\right|}{|R|}, & R\neq\varnothing.
 \end{cases}
 $$
