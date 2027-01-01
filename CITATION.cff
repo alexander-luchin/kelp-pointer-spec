@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+type: software
+title: "KELP: Knowledge Epistemic Lossless Pointer"
+abstract: >-
+  KELP is a research programme on preserving epistemic state when documents
+  move through OCR, small models, large models, and tools. The repository
+  contains the anchor specification, the KELP/JSON-0.1 validator, a Lean 4
+  formalization of the core axiomatics, and the research articles. Code is
+  licensed under Apache-2.0; specification, articles, and documentation under
+  CC-BY-4.0. The article is a preprint and has not been peer-reviewed.
+authors:
+  - family-names: "Luchin"
+    given-names: "Alexander"
+    orcid: "https://orcid.org/0009-0006-8972-0945"
+    affiliation: "Independent researcher"
+version: "0.1.0"
+date-released: "2027-01-01"
+license: "Apache-2.0"
+repository-code: "https://github.com/alexander-luchin/kelp-pointer-spec"
+url: "https://kelp-pointer.com"
+keywords:
+  - KELP
+  - epistemic state
+  - provenance
+  - lossless pointer
+  - language models
+  - context compression
+  - uncertainty
+  - addressability
+preferred-citation:
+  type: article
+  title: "KELP. Часть 1. Задача сохранения эпистемического состояния и постановка проблемы"
+  authors:
+    - family-names: "Luchin"
+      given-names: "Alexander"
+      orcid: "https://orcid.org/0009-0006-8972-0945"
+      affiliation: "Independent researcher"
+  year: 2027
+  license: "CC-BY-4.0"
+  url: "https://kelp-pointer.com/papers/"
