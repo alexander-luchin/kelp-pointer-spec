@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Feedback — KELP"
+  description="How to send public feedback on KELP through GitHub Issues."
+>
+  <section class="page-header">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">KELP</a> / Feedback</div>
+      <p class="eyebrow">Feedback</p>
+      <h1>Tell us what is wrong.</h1>
+      <p class="lede">
+        Feedback is handled through public GitHub Issues. There is no form,
+        no cookie, and no tracking script on this site.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap prose">
+      <h2>Open an issue</h2>
+      <p>
+        The issue form asks for the page or artifact, the type of feedback, and
+        a description. It is public and requires a GitHub account.
+      </p>
+      <p>
+        <a class="button" href="https://github.com/alexander-luchin/kelp-pointer-spec/issues/new?template=feedback.yml" rel="noopener">
+          Open a feedback issue ↗
+        </a>
+      </p>
+
+      <h2>What is useful</h2>
+      <ul class="clean">
+        <li>factual corrections and missing citations;</li>
+        <li>validator edge cases with the document or command;</li>
+        <li>gaps or errors in the Lean formalization;</li>
+        <li>replication questions and methodological criticism;</li>
+        <li>broken links or unclear statements.</li>
+      </ul>
+
+      <h2>What is not private</h2>
+      <p>
+        GitHub Issues are public. Do not post confidential material, personal
+        data, or copyrighted text you are not allowed to share. For private
+        matters, use the contact channel listed in the repository profile.
+      </p>
+
+      <h2>Privacy</h2>
+      <p>
+        This page links to GitHub; no GitHub script is embedded here. See the
+        <a href="/privacy/">privacy page</a> for the site's own data policy.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

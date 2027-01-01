@@ -1,0 +1,48 @@
+name: Feedback
+description: Report a problem, suggest a correction, or ask a research question about KELP.
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve KELP. This creates a **public** GitHub issue.
+        Do not include confidential information, personal data, or copyrighted material
+        you are not allowed to share.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of feedback
+      options:
+        - Correction or factual issue
+        - Technical or validator issue
+        - Formalization or proof issue
+        - Research question
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page or artifact
+      description: URL, repository path, article section, or DOI where the issue appears.
+      placeholder: "https://kelp-pointer.com/validator/"
+  - type: textarea
+    id: message
+    attributes:
+      label: Message
+      description: What did you find, expect, or want to ask?
+      placeholder: "Include the exact quote, command, fixture, or observation."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Optional environment, version, links, or reproduction steps.
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public issue acknowledgment
+      options:
+        - label: I understand that this issue and its contents will be publicly visible on GitHub.
+          required: true

@@ -53,6 +53,7 @@ The production output is written to `site/dist/`.
 /validator/   Validator and coverage
 /formal/      Lean formalization
 /papers/      Articles and citation
+/feedback/    Public feedback via GitHub Issues
 /about/       Project status and contact
 ```
 
